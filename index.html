@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rahul Mandal — Web Developer</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f7fafc;
+        --card: #ffffff;
+        --muted: #6b7280;
+        --accent: #2563eb;
+        --soft: #e6eefc;
+        --glass: rgba(255, 255, 255, 0.7);
+        --radius: 12px;
+        --maxwidth: 1100px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial;
+        background: var(--bg);
+        color: #111827;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        line-height: 1.5;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      .container {
+        max-width: var(--maxwidth);
+        margin: 0 auto;
+        padding: 28px;
+      }
+
+      /* NAV */
+      header {
+        position: sticky;
+        top: 12px;
+        z-index: 80;
+        backdrop-filter: blur(6px);
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.9),
+          rgba(255, 255, 255, 0.75)
+        );
+        border-radius: 14px;
+        margin: 12px auto;
+        box-shadow: 0 6px 20px rgba(16, 24, 40, 0.06);
+      }
+
+      nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 20px;
+      }
+
+      .brand {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+
+      .brand .logo {
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        background: var(--soft);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        color: var(--accent);
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+      }
+
+      .nav-links a {
+        padding: 8px 12px;
+        border-radius: 8px;
+        text-decoration: none;
+        color: var(--muted);
+        font-weight: 500;
+      }
+
+      .nav-links a:hover {
+        background: var(--soft);
+        color: var(--accent);
+      }
+
+      .cta {
+        background: var(--accent);
+        color: #fff;
+        padding: 8px 12px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+      }
+
+      /* HERO */
+      .hero {
+        display: grid;
+        grid-template-columns: 1fr 420px;
+        gap: 28px;
+        align-items: center;
+        padding: 36px;
+      }
+
+      .hero-left h1 {
+        font-size: clamp(28px, 3.6vw, 40px);
+        margin: 0 0 8px;
+      }
+
+      .muted {
+        color: var(--muted);
+      }
+
+      .hero-left p {
+        margin: 14px 0 20px;
+        color: var(--muted);
+        max-width: 62ch;
+      }
+
+      .hero-actions {
+        display: flex;
+        gap: 12px;
+      }
+
+      .btn {
+        padding: 10px 14px;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 600;
+      }
+
+      .btn-outline {
+        background: transparent;
+        border: 1px solid rgba(37, 99, 235, 0.12);
+        color: var(--accent);
+      }
+
+      .btn-primary {
+        background: var(--accent);
+        color: #fff;
+      }
+
+      .hero-right {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .profile-card {
+        width: 100%;
+        background: var(--card);
+        border-radius: 14px;
+        padding: 18px;
+        box-shadow: 0 8px 30px rgba(16, 24, 40, 0.06);
+        display: flex;
+        gap: 14px;
+        align-items: center;
+      }
+
+      .avatar {
+        width: 96px;
+        height: 96px;
+        border-radius: 50%;
+        background: linear-gradient(180deg, #f3f9ff, #fff);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 28px;
+        font-weight: 700;
+        color: var(--accent);
+      }
+
+      .profile-info h3 {
+        margin: 0 0 6px;
+      }
+
+      .chips {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 8px;
+      }
+
+      .chip {
+        background: var(--soft);
+        padding: 6px 8px;
+        border-radius: 8px;
+        font-weight: 600;
+        color: var(--accent);
+        font-size: 13px;
+      }
+
+      /* SECTIONS */
+      section {
+        margin: 30px 0;
+        padding: 18px;
+        border-radius: 12px;
+      }
+
+      .card {
+        background: var(--card);
+        padding: 18px;
+        border-radius: 12px;
+        box-shadow: 0 8px 30px rgba(16, 24, 40, 0.04);
+      }
+
+      /* Skills */
+      .skills-grid {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .skill {
+        min-width: 120px;
+        background: var(--glass);
+        padding: 12px;
+        border-radius: 10px;
+        border: 1px solid rgba(15, 23, 42, 0.03);
+      }
+
+      .skill h4 {
+        margin: 0 0 6px;
+      }
+
+      /* .progress {
+        height: 8px;
+        background: #e9eefb;
+        border-radius: 999px;
+        overflow: hidden;
+      }
+      .progress > span {
+        display: block;
+        height: 100%;
+        border-radius: 999px;
+      } */
+
+      /* PROJECTS GRID */
+      .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 20px;
+      }
+
+      .proj-card {
+        display: flex;
+        flex-direction: column;
+        background: #ffffff;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+        border: 1px solid rgba(0, 0, 0, 0.05);
+      }
+
+      .proj-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+      }
+
+      .proj-thumb {
+        width: 100%;
+        height: 180px;
+        overflow: hidden;
+        background: #f8fafc;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .proj-thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.3s ease;
+      }
+
+      .proj-card:hover .proj-thumb img {
+        transform: scale(1.04);
+      }
+
+      .proj-body {
+        padding: 16px 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .proj-body > div:first-child {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+      }
+
+      .proj-body > div:first-child div:first-child {
+        font-weight: 700;
+        font-size: 1rem;
+      }
+
+      .proj-body .muted {
+        font-size: 14px;
+        color: #6b7280;
+      }
+
+      .tech-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .tech {
+        font-size: 12px;
+        font-weight: 600;
+        background: #eef2ff;
+        color: #2563eb;
+        padding: 4px 8px;
+        border-radius: 8px;
+      }
+
+      .proj-actions {
+        display: flex;
+        margin-top: 10px;
+      }
+
+      .proj-actions a {
+        flex: 1;
+        text-align: center;
+        padding: 10px;
+        font-weight: 600;
+        text-decoration: none;
+        border-radius: 10px;
+        background: #2563eb;
+        color: white;
+        transition: background 0.25s ease;
+      }
+
+      .proj-actions a:hover {
+        background: #1e4ed8;
+      }
+
+      /* EDUCATION */
+      .edu-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 12px;
+      }
+
+      .edu-card {
+        padding: 12px;
+        border-radius: 10px;
+        background: linear-gradient(180deg, #fff, #fbfdff);
+        border: 1px solid rgba(15, 23, 42, 0.03);
+      }
+
+      /* CONTACT */
+      /* CONTACT SECTION */
+.contact-section {
+  max-width: 900px;
+  margin: 50px auto;
+  padding: 30px;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  text-align: center;
+}
+
+.contact-section h2 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  position: relative;
+  display: inline-block;
+}
+
+.contact-section h2::after {
+  content: "";
+  display: block;
+  width: 60%;
+  height: 3px;
+  margin: 6px auto 0;
+  background: #2563eb;
+  border-radius: 2px;
+  opacity: 0.2;
+}
+
+.contact-section p {
+  font-size: 1rem;
+  color: #6b7280;
+  margin-bottom: 25px;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 16px;
+}
+
+.contact-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 18px;
+  background: #f8fafc;
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.05);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.contact-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+.contact-label {
+  font-weight: 600;
+  margin-bottom: 6px;
+  font-size: 0.95rem;
+  color: #2563eb;
+}
+
+.contact-card a {
+  text-decoration: none;
+  font-size: 0.95rem;
+  color: #1f2937;
+  transition: color 0.2s ease;
+  word-break: break-all;
+}
+
+.contact-card a:hover {
+  color: #2563eb;
+}
+
+      footer {
+        text-align: center;
+        color: var(--muted);
+        padding: 28px 0;
+      }
+
+      /* responsive */
+      @media (max-width: 900px) {
+        .hero {
+          grid-template-columns: 1fr;
+        }
+
+        .contact-grid {
+          grid-template-columns: 1fr;
+        }
+
+        header {
+          margin: 8px;
+        }
+      }
+
+      /* small animations */
+      .fade-up {
+        opacity: 0;
+        transform: translateY(10px);
+        transition: all 480ms cubic-bezier(0.2, 0.9, 0.2, 1);
+      }
+
+      .fade-up.show {
+        opacity: 1;
+        transform: none;
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <div class="container">
+        <nav>
+          <div class="brand">
+            <div class="logo">RM</div>
+            <div>
+              <div style="font-weight: 700">Rahul Mandal</div>
+              <div style="font-size: 12px; color: var(--muted)">
+                Web Developer
+              </div>
+            </div>
+          </div>
+          <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#education">Education</a>
+            <a href="#contact">Contact</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- HERO -->
+      <section class="hero" id="home">
+        <div class="hero-left">
+          <h1>Rahul Mandal</h1>
+          <div
+            style="font-weight: 600; color: var(--accent); margin-bottom: 8px"
+          >
+            Web Developer — Frontend & Backend
+          </div>
+          <p class="muted">
+            I build fast, maintainable, and beautiful web applications using
+            modern frontend technologies and Laravel-based backends. I enjoy
+            turning ideas into working products with clean code and a focus on
+            user experience.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">View My Work</a>
+            <a class="btn btn-outline" href="#contact">Contact Me</a>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="profile-card">
+            <div class="avatar">RM</div>
+            <div class="profile-info">
+              <h3>Rahul Mandal</h3>
+              <div class="muted">
+                Frontend: HTML • CSS • JS<br />Backend: PHP • Laravel • MySQL
+              </div>
+              <div class="chips">
+                <div class="chip">VS Code</div>
+                <div class="chip">Git</div>
+                <div class="chip">Docker</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section id="about">
+        <div class="card fade-up">
+          <h2>About Me</h2>
+          <p>
+            Hi — I'm <strong>Rahul Mandal</strong>, a web developer focused on
+            building user-friendly and performant web applications. I work
+            across the stack — crafting responsive frontends with HTML, CSS and
+            JavaScript, and implementing secure, maintainable backends with PHP
+            and Laravel. I enjoy problem-solving, writing readable code, and
+            delivering real value through software.
+          </p>
+        </div>
+      </section>
+
+      <!-- SKILLS -->
+      <section id="skills">
+        <div class="card fade-up">
+          <h2>Skills</h2>
+          <div class="skills-grid" style="margin-top: 12px">
+            <div class="skill">
+              <h4>Frontend</h4>
+              <div class="muted">HTML • CSS • JavaScript</div>
+              <div style="margin-top: 8px">
+                <div class="progress">
+                  <span style="width: 90%; background: var(--accent)"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="skill">
+              <h4>Backend</h4>
+              <div class="muted">PHP • Laravel • MySQL</div>
+              <div style="margin-top: 8px">
+                <div class="progress">
+                  <span style="width: 78%; background: #0ea5a4"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="skill">
+              <h4>Tools</h4>
+              <div class="muted">VS Code • Git • Docker</div>
+              <div style="margin-top: 8px">
+                <div class="progress">
+                  <span style="width: 75%; background: #f97316"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="skill">
+              <h4>Soft Skills</h4>
+              <div class="muted">Problem Solving • Communication</div>
+              <div style="margin-top: 8px">
+                <div class="progress">
+                  <span style="width: 82%; background: #7c3aed"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROJECTS -->
+      <section id="projects">
+        <div class="card fade-up">
+          <h2>Projects</h2>
+          <p class="muted">
+            Below are some of my Laravel, PHP and HTML/CSS/JS projects.
+          </p>
+
+          <!-- Projects grid -->
+          <div class="projects-grid" style="margin-top: 14px">
+            <!-- Project Card Template (copy-paste for each project) -->
+            <article class="proj-card">
+              <div class="proj-thumb">
+                <img src="img/management.png" alt="" />
+              </div>
+              <div class="proj-body">
+                <div
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                  "
+                >
+                  <div style="font-weight: 700">
+                    Restaurant Management System
+                  </div>
+                  <div class="muted" style="font-size: 13px">
+                    Laravel • PHP • MYSQL • BOOTSTRAP
+                  </div>
+                </div>
+                <div class="muted" style="font-size: 14px">
+                  A Restaurant Management System, to manage your restrauerant
+                  online.
+                </div>
+
+                <div class="proj-meta">
+                  <div class="tech-list">
+                    <div class="tech">PHP</div>
+                    <div class="tech">Laravel</div>
+                    <div class="tech">MySQL</div>
+                    <div class="tech">Bootstrap</div>
+                  </div>
+                </div>
+
+                <div class="proj-actions">
+                  <a
+                    class="live"
+                    class="code"
+                    href="https://github.com/RRRRRRRAhul/laravelRestaurantMangement"
+                    target="_blank"
+                    >Source Code</a
+                  >
+                </div>
+              </div>
+            </article>
+
+            <!-- Duplicate the above block for each of your projects -->
+
+            <!-- Example/placeholder second card -->
+            <article class="proj-card">
+              <div class="proj-thumb">
+                <img src="img/todolist.png" alt="" />
+              </div>
+              <div class="proj-body">
+                <div
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                  "
+                >
+                  <div style="font-weight: 700">To-Do-List</div>
+                  <div class="muted" style="font-size: 13px">
+                    Laravel • PHP • MYSQL • BOOTSTRAP
+                  </div>
+                </div>
+                <div class="muted" style="font-size: 14px">
+                  To-Do-List to manage your daily tasks.
+                </div>
+                <div class="proj-meta">
+                  <div class="tech-list">
+                    <div class="tech">PHP</div>
+                    <div class="tech">Laravel</div>
+                    <div class="tech">MySQL</div>
+                    <div class="tech">Bootstrap</div>
+                  </div>
+                </div>
+                <div class="proj-actions">
+                  <a
+                    class="live"
+                    class="code"
+                    href="https://github.com/RRRRRRRAhul/ToDoList"
+                    target="_blank"
+                    >Source Code</a
+                  >
+                </div>
+              </div>
+            </article>
+
+            <article class="proj-card">
+              <div class="proj-thumb">
+                <img src="img/urlshort.png" alt="" />
+              </div>
+              <div class="proj-body">
+                <div
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                  "
+                >
+                  <div style="font-weight: 700">To-Do-List</div>
+                  <div class="muted" style="font-size: 13px">
+                    Laravel • PHP • MYSQL • BOOTSTRAP
+                  </div>
+                </div>
+                <div class="muted" style="font-size: 14px">
+                  Url Shortener to shorten long urls.
+                </div>
+                <div class="proj-meta">
+                  <div class="tech-list">
+                    <div class="tech">PHP</div>
+                    <div class="tech">Laravel</div>
+                    <div class="tech">MySQL</div>
+                    <div class="tech">Bootstrap</div>
+                  </div>
+                </div>
+                <div class="proj-actions">
+                  <a
+                    class="live"
+                    class="code"
+                    href="https://github.com/RRRRRRRAhul/UrlShortenerLaravel"
+                    target="_blank"
+                    >Source Code</a
+                  >
+                </div>
+              </div>
+            </article>
+
+            <article class="proj-card">
+              <div class="proj-thumb"><img src="img/js.png" alt="" /></div>
+              <div class="proj-body">
+                <div
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                  "
+                >
+                  <div style="font-weight: 700">To-Do-List</div>
+                  <div class="muted" style="font-size: 13px">
+                    JavaScript • HTML • CSS
+                  </div>
+                </div>
+                <div class="muted" style="font-size: 14px">
+                  A GitHub repository that showcase my various JavaScript
+                  projects and covers some basic concepts of JavaScript.
+                </div>
+                <div class="proj-meta">
+                  <div class="tech-list">
+                    <div class="tech">JavaScript</div>
+                    <div class="tech">HTML</div>
+                    <div class="tech">CSS</div>
+                  </div>
+                </div>
+                <div class="proj-actions">
+                  <a
+                    class="live"
+                    class="code"
+                    href="https://github.com/RRRRRRRAhul/JS-BASICS"
+                    target="_blank"
+                    >Source Code</a
+                  >
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- EDUCATION -->
+      <section id="education">
+        <div class="card fade-up">
+          <h2>Education</h2>
+          <div class="edu-grid" style="margin-top: 12px">
+            <div class="edu-card">
+              <div style="font-weight: 700">
+                Tarai Tarapada Adarsha Vidalaya
+              </div>
+              <div class="muted">Class 10 - 2020</div>
+              <div style="margin-top: 8px">Status: Completed</div>
+            </div>
+
+            <div class="edu-card">
+              <div style="font-weight: 700">
+                Tarai Tarapada Adarsha Vidalaya
+              </div>
+              <div class="muted">Class 12 — 2022</div>
+              <div style="margin-top: 8px">Status: Completed</div>
+            </div>
+
+            <div class="edu-card">
+              <div style="font-weight: 700">
+                Siliguri Government Polytechnic
+              </div>
+              <div class="muted">Diploma — CSE — 2023–2025</div>
+              <div style="margin-top: 8px">Status: Completed</div>
+            </div>
+
+            <div class="edu-card">
+              <div style="font-weight: 700">
+                Camelia School of Enginering and Technology
+              </div>
+              <div class="muted">B.Tech — CSE — 2025–Present</div>
+              <div style="margin-top: 8px">Status: Pursuing</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact" class="contact-section">
+        <h2>Contact</h2>
+        <p>
+          Want to work together or ask about a project? Send me a message — I
+          typically respond within a few days.
+        </p>
+
+        <div class="contact-grid">
+          <div class="contact-card">
+            <span class="contact-label">📧 Email</span>
+            <a href="mailto:rahulmandalsiliguri20025@gmail.com"
+              >rahulmandalsiliguri20025@gmail.com</a
+            >
+          </div>
+
+          <div class="contact-card">
+            <span class="contact-label">📱 Phone</span>
+            <a href="tel:+919876543210">+91 9876543210</a>
+          </div>
+
+          <div class="contact-card">
+            <span class="contact-label">💻 GitHub</span>
+            <a href="https://github.com/RRRRRRAhul" target="_blank"
+              >github.com/RRRRRRAhul</a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        <div>Made with ❤️ by Rahul Mandal • <a href="#">Back to top</a></div>
+      </div>
+    </footer>
+
+    <script>
+      // Smooth scroll for internal links
+      document.querySelectorAll('a[href^="#"]').forEach((a) => {
+        a.addEventListener("click", (e) => {
+          const href = a.getAttribute("href");
+          if (href.length > 1 && document.querySelector(href)) {
+            e.preventDefault();
+            document
+              .querySelector(href)
+              .scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+      });
+
+      // Simple show on scroll animation
+      const faders = document.querySelectorAll(".fade-up");
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("show");
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+      faders.forEach((f) => io.observe(f));
+
+      // Contact form basic handler (non-functional placeholder)
+      function handleSubmit(e) {
+        e.preventDefault();
+        const name = document.getElementById("name").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const message = document.getElementById("message").value.trim();
+        if (!name || !email || !message) {
+          alert("Please fill all fields");
+          return;
+        }
+        alert(
+          "Thanks, " +
+            name +
+            "! This form is a demo. Replace handleSubmit with your backend or mailto behavior."
+        );
+        e.target.reset();
+      }
+    </script>
+  </body>
+</html>
